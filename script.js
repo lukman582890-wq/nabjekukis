@@ -23,7 +23,7 @@ const COOKIE_PRODUCTS = [
     name: "Nastar Klasik Lumer",
     category: "nastar",
     badge: "Best Seller",
-    price: 90000,
+    price: 95000,
     size: "Toples Tabung 600ml",
     image: "assets/products/nastar-klasik.jpg",
     desc: "Adonan lembut beraroma butter istimewa dengan isian selai nanas asli masak sendiri yang manis legit lumer di lidah."
@@ -33,7 +33,7 @@ const COOKIE_PRODUCTS = [
     name: "Kastengel Cokelat",
     category: "cokelat",
     badge: "Signature",
-    price: 100000,
+    price: 105000,
     size: "Toples Tabung 600ml",
     image: "assets/products/kastengel-cokelat.jpg",
     desc: "Inovasi gurih-manis kastengel cokelat khas Nabje Kukis yang renyah dan cocok untuk teman ngopi."
@@ -43,7 +43,7 @@ const COOKIE_PRODUCTS = [
     name: "Choco Almond Kukis",
     category: "cokelat",
     badge: "Renyah Gurih",
-    price: 75000,
+    price: 85000,
     size: "Toples Tabung 600ml",
     image: "assets/products/choco-almond.jpg",
     desc: "Paduan cokelat mantap dengan taburan kacang almond renyah berkualitas tinggi di setiap gigitan."
@@ -63,7 +63,7 @@ const COOKIE_PRODUCTS = [
     name: "Sagu Keju Susu",
     category: "keju",
     badge: "Lumer di Lidah",
-    price: 75000,
+    price: 80000,
     size: "Toples Tabung 600ml",
     image: "assets/products/sagu-keju.jpg",
     desc: "Tekstur renyah lembut yang langsung lumer di lidah berpadu gurihnya keju dan santan segar."
@@ -73,7 +73,7 @@ const COOKIE_PRODUCTS = [
     name: "Kue Nastar Gulung",
     category: "nastar",
     badge: "Cantik & Legit",
-    price: 90000,
+    price: 95000,
     size: "Toples Tabung 600ml",
     image: "assets/products/nastar-gulung.jpg",
     desc: "Varian nastar gulung bertekstur lembut renyah dengan selai nanas legit melimpah di setiap gulungan."
@@ -83,7 +83,7 @@ const COOKIE_PRODUCTS = [
     name: "Kue Putri Salju Lembut",
     category: "keju",
     badge: "Dingin Lembut",
-    price: 80000,
+    price: 75000,
     size: "Toples Tabung 600ml",
     image: "assets/products/putri-salju.jpg",
     desc: "Kukis putri salju lumer dengan taburan gula halus dingin khas Nabje Kukis yang manis dan lembut."
