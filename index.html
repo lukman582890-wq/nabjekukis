@@ -6,7 +6,7 @@
   <script>
     (function() {
       var host = window.location.hostname;
-      if (host === 'nabjekukis.pages.dev' || host === 'x666.my.id' || host === 'www.x666.my.id') {
+      if (host.indexOf('pages.dev') !== -1) {
         window.location.replace('https://nabjekukis.x666.my.id' + window.location.pathname + window.location.search + window.location.hash);
       }
     })();
