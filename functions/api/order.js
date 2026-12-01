@@ -145,7 +145,7 @@ export async function onRequestPost(context) {
       .filter((line) => line !== null)
       .join("\n");
 
-    const fonnteToken = context.env?.FONNTE_TOKEN || "";
+    const fonnteToken = String(context.env?.FONNTE_TOKEN || "").trim();
     const [buyerRes, adminRes] = await Promise.all([
       sendFonnteMessage(fonnteToken, customerPhone, buyerMessage),
       sendFonnteMessage(fonnteToken, ADMIN_WA, adminMessage)
