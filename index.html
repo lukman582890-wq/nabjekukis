@@ -300,6 +300,62 @@
   <!-- Toast Notification -->
   <div class="toast-notification" id="toastNotification" role="status" aria-live="polite" hidden></div>
 
+  <!-- AI Customer Service Floating Widget -->
+  <div class="ai-cs-widget" id="aiCsWidget">
+    <button type="button" class="ai-cs-fab" id="aiCsToggleBtn" aria-label="Buka Asisten AI Nabje Kukis" aria-expanded="false">
+      <svg class="ai-cs-fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="ai-cs-fab-text">Tanya AI</span>
+    </button>
+
+    <section class="ai-cs-panel" id="aiCsPanel" aria-label="Asisten CS AI Nabje Kukis" hidden>
+      <header class="ai-cs-header">
+        <div class="ai-cs-header-info">
+          <img src="assets/logo.jpg" alt="Nabje Kukis AI" class="ai-cs-avatar" />
+          <div>
+            <h4 class="ai-cs-title">Asisten AI Nabje Kukis</h4>
+            <span class="ai-cs-status"><span class="ai-cs-dot"></span> Siap membantu 24/7</span>
+          </div>
+        </div>
+        <button type="button" class="ai-cs-close" id="aiCsCloseBtn" aria-label="Tutup Chat">&times;</button>
+      </header>
+
+      <div class="ai-cs-messages" id="aiCsMessages">
+        <div class="ai-cs-msg ai-cs-msg-bot">
+          <div class="ai-cs-bubble">
+            Halo Kak! Saya Asisten AI <strong>Nabje Kukis</strong>. Mau tanya harga kue kering toples 600ml, paket hampers Lebaran, atau cara pemesanan? Silakan ketik di bawah ya!
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-cs-quick-replies" id="aiCsQuickReplies">
+        <button type="button" class="ai-cs-chip" data-ai-prompt="Berapa daftar harga kue kering 600ml?">Harga kue 600ml</button>
+        <button type="button" class="ai-cs-chip" data-ai-prompt="Kue kering apa yang paling best seller?">Best seller?</button>
+        <button type="button" class="ai-cs-chip" data-ai-prompt="Bagaimana info paket hampers Lebaran?">Paket hampers</button>
+        <button type="button" class="ai-cs-chip" data-ai-prompt="Bagaimana cara pesan dan pengirimannya?">Cara pesan</button>
+      </div>
+
+      <form class="ai-cs-form" id="aiCsForm">
+        <input
+          type="text"
+          id="aiCsInput"
+          class="ai-cs-input"
+          placeholder="Tanya seputar kue &amp; hampers..."
+          autocomplete="off"
+          maxlength="500"
+          required
+        />
+        <button type="submit" class="ai-cs-send" id="aiCsSendBtn" aria-label="Kirim Pesan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

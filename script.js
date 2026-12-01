@@ -594,4 +594,117 @@ function setupEvents() {
       link.addEventListener("click", () => nav.classList.remove("open"));
     });
   }
+
+  initAiCsWidget();
+}
+
+// ==========================================================================
+// AI Customer Service Widget (Cloudflare Workers AI)
+// ==========================================================================
+function initAiCsWidget() {
+  const toggleBtn = document.getElementById("aiCsToggleBtn");
+  const closeBtn = document.getElementById("aiCsCloseBtn");
+  const panel = document.getElementById("aiCsPanel");
+  const form = document.getElementById("aiCsForm");
+  const input = document.getElementById("aiCsInput");
+  const sendBtn = document.getElementById("aiCsSendBtn");
+  const messagesEl = document.getElementById("aiCsMessages");
+  const quickRepliesEl = document.getElementById("aiCsQuickReplies");
+
+  if (!toggleBtn || !panel || !form || !input || !messagesEl) return;
+
+  const chatHistory = [];
+  let isLoading = false;
+
+  function setPanelOpen(open) {
+    panel.hidden = !open;
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      setTimeout(() => input.focus(), 60);
+    }
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    setPanelOpen(panel.hidden);
+  });
+
+  closeBtn?.addEventListener("click", () => {
+    setPanelOpen(false);
+  });
+
+  function appendMessage(role, text) {
+    const wrapper = document.createElement("div");
+    wrapper.className = `ai-cs-msg ${role === "user" ? "ai-cs-msg-user" : "ai-cs-msg-bot"}`;
+    const bubble = document.createElement("div");
+    bubble.className = "ai-cs-bubble";
+    bubble.textContent = text;
+    wrapper.appendChild(bubble);
+    messagesEl.appendChild(wrapper);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function showTyping() {
+    const wrapper = document.createElement("div");
+    wrapper.className = "ai-cs-msg ai-cs-msg-bot";
+    wrapper.id = "aiCsTypingIndicator";
+    wrapper.innerHTML = `<div class="ai-cs-bubble"><div class="ai-cs-typing"><span></span><span></span><span></span></div></div>`;
+    messagesEl.appendChild(wrapper);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function removeTyping() {
+    document.getElementById("aiCsTypingIndicator")?.remove();
+  }
+
+  async function sendQuestion(questionText) {
+    const text = questionText.trim();
+    if (!text || isLoading) return;
+
+    isLoading = true;
+    input.value = "";
+    sendBtn.disabled = true;
+
+    appendMessage("user", text);
+    chatHistory.push({ role: "user", content: text });
+    showTyping();
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: chatHistory.slice(-8) })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      removeTyping();
+
+      const reply =
+        data.reply ||
+        "Maaf Kak, layanan AI sedang sibuk. Silakan chat admin WhatsApp kami di 0877-8759-0666 ya!";
+      appendMessage("assistant", reply);
+      chatHistory.push({ role: "assistant", content: reply });
+    } catch {
+      removeTyping();
+      appendMessage(
+        "assistant",
+        "Koneksi ke asisten AI terganggu. Kakak bisa langsung chat admin via WhatsApp 0877-8759-0666 ya!"
+      );
+    } finally {
+      isLoading = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendQuestion(input.value);
+  });
+
+  quickRepliesEl?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-ai-prompt]");
+    if (!chip) return;
+    const prompt = chip.getAttribute("data-ai-prompt");
+    if (prompt) sendQuestion(prompt);
+  });
 }
