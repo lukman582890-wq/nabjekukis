@@ -26,6 +26,7 @@ INFO PEMESANAN & PENGIRIMAN:
 - Jadwal PO: Pemesanan dibuka setiap hari selama kuota masih tersedia (layanan konsultasi pukul 08.00 - 20.00 WIB).
 - Pengiriman: Bisa via Kurir Instan (GoSend / GrabExpress), Ekspedisi, atau Ambil Langsung.
 - Cara Pesan: Bisa langsung klik tombol "+ Keranjang" di website lalu checkout otomatis ke WhatsApp, atau chat admin langsung.
+- Pembayaran: Menerima pembayaran QRIS resmi (Merchant: Musehub, Komputer — bisa langsung scan/download QRIS di menu Keranjang atau Footer website), lalu kirim bukti bayar ke WhatsApp admin.
 - WhatsApp Resmi: 0877-8759-0666 (https://wa.me/6287787590666)
 - Instagram Resmi: @citraasef
 

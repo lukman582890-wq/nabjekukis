@@ -598,6 +598,7 @@ function setupEvents() {
   initAiCsWidget();
   initHamperBuilder();
   initFaqAccordion();
+  initQrisModal();
 }
 
 // ==========================================================================
@@ -869,5 +870,38 @@ function initFaqAccordion() {
     const answer = btn.nextElementSibling;
     btn.setAttribute("aria-expanded", String(!expanded));
     if (answer) answer.hidden = expanded;
+  });
+}
+
+// ==========================================================================
+// QRIS Payment Modal
+// ==========================================================================
+function initQrisModal() {
+  const modal = document.getElementById("qrisModal");
+  const backdrop = document.getElementById("qrisModalBackdrop");
+  const closeBtn = document.getElementById("closeQrisBtn");
+
+  if (!modal || !backdrop) return;
+
+  function openQris() {
+    modal.hidden = false;
+    backdrop.hidden = false;
+  }
+
+  function closeQris() {
+    modal.hidden = true;
+    backdrop.hidden = true;
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-qris]")) {
+      openQris();
+    }
+  });
+
+  closeBtn?.addEventListener("click", closeQris);
+  backdrop.addEventListener("click", closeQris);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeQris();
   });
 }

@@ -2112,3 +2112,145 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   QRIS Payment Modal & Triggers
+   ========================================================================== */
+.footer-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 10px;
+}
+
+.footer-qris-btn {
+  color: #FAF4EB;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.footer-qris-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: #fff;
+}
+
+.cart-qris-btn {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.qris-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(34, 16, 8, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 250;
+}
+
+.qris-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  max-width: calc(100vw - 28px);
+  max-height: calc(100vh - 36px);
+  background-color: var(--bg-warm-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(34, 16, 8, 0.35);
+  z-index: 260;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.qris-modal[hidden],
+.qris-modal-backdrop[hidden] {
+  display: none;
+}
+
+.qris-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--cocoa-dark) 0%, var(--cocoa-main) 100%);
+  color: #fff;
+  border-bottom: 2px solid var(--gold-accent);
+}
+
+.qris-modal-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin: 0;
+  color: #fff;
+}
+
+.qris-modal-sub {
+  font-size: 0.76rem;
+  color: #F4E6D4;
+  margin-top: 2px;
+}
+
+.qris-close-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.qris-close-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.qris-modal-body {
+  padding: 18px 20px 22px;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.qris-img-frame {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  margin: 0 auto 12px;
+  max-width: 280px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.qris-img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.qris-merchant-note {
+  font-size: 0.82rem;
+  color: var(--text-body);
+  margin-bottom: 14px;
+}
+
+.qris-merchant-note code {
+  background: var(--bg-tint-caramel);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--cocoa-dark);
+  font-weight: 700;
+}
+
+.qris-modal-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
