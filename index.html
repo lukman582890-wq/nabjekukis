@@ -415,10 +415,14 @@
       <div id="cartItemsContainer" class="cart-items-list"></div>
 
       <div id="cartCustomerForm" class="cart-customer-form" hidden>
-        <h4>Detail Pemesan (Opsional)</h4>
+        <h4>Detail Pemesan</h4>
         <div class="form-group">
           <label for="customerName">Nama Anda</label>
           <input type="text" id="customerName" placeholder="Contoh: Ibu Rina" />
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Nomor WhatsApp Pembeli <span class="req-star">*</span></label>
+          <input type="tel" id="customerPhone" placeholder="Contoh: 081234567890 (untuk terima struk WA)" />
         </div>
         <div class="form-group">
           <label for="customerDelivery">Pilihan Pengiriman / Ambil</label>
@@ -441,9 +445,12 @@
         <span>Total Estimasi</span>
         <strong id="cartGrandTotal">Rp 0</strong>
       </div>
-      <button type="button" class="btn btn-whatsapp btn-block" id="checkoutWaBtn">
+      <button type="button" class="btn btn-primary btn-block" id="submitOrderBtn">
+        Checkout &amp; Kirim Receipt WA Otomatis
+      </button>
+      <button type="button" class="btn btn-whatsapp btn-block cart-wa-manual-btn" id="checkoutWaBtn">
         <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.126.556 4.124 1.529 5.856l-1.529 5.584 5.718-1.5c1.682.912 3.609 1.432 5.657 1.432 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/></svg>
-        Kirim Pesanan ke WhatsApp
+        Atau Chat Manual ke WhatsApp
       </button>
       <button type="button" class="btn btn-outline btn-block cart-qris-btn" data-open-qris="true">
         Scan / Download QRIS Pembayaran
@@ -469,6 +476,32 @@
       <div class="qris-modal-actions">
         <a href="assets/qris-nabje.jpg" download="QRIS-Nabje-Kukis.jpg" class="btn btn-primary btn-sm">Download Gambar QRIS</a>
         <a href="https://wa.me/6287787590666?text=Halo%20Nabje%20Kukis%2C%20berikut%20bukti%20pembayaran%20QRIS%20saya." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Kirim Bukti ke WA</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Order Modal -->
+  <div class="qris-modal-backdrop" id="receiptModalBackdrop" hidden></div>
+  <div class="qris-modal receipt-modal" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle" hidden>
+    <div class="qris-modal-header">
+      <div>
+        <h3 id="receiptModalTitle">Receipt Order Berhasil Dibuat</h3>
+        <p class="qris-modal-sub" id="receiptInvoiceLabel">No. Invoice: -</p>
+      </div>
+      <button type="button" class="qris-close-btn" id="closeReceiptBtn" aria-label="Tutup Receipt">&times;</button>
+    </div>
+    <div class="qris-modal-body receipt-body">
+      <div class="receipt-status-badge" id="receiptWaBadge">Memproses notifikasi WhatsApp...</div>
+      <div class="receipt-details-card" id="receiptDetailsBox"></div>
+      <div class="receipt-qris-section">
+        <p class="receipt-qris-title">Scan QRIS untuk Pembayaran:</p>
+        <div class="qris-img-frame receipt-qris-frame">
+          <img src="assets/qris-nabje.jpg" alt="QRIS Nabje Kukis" class="qris-img" />
+        </div>
+        <div class="qris-modal-actions">
+          <a href="assets/qris-nabje.jpg" download="QRIS-Nabje-Kukis.jpg" class="btn btn-primary btn-sm">Download QRIS</a>
+          <a href="https://wa.me/6287787590666" target="_blank" rel="noopener" id="receiptConfirmWaLink" class="btn btn-whatsapp btn-sm">Kirim Bukti ke WA Admin</a>
+        </div>
       </div>
     </div>
   </div>

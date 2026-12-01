@@ -599,6 +599,7 @@ function setupEvents() {
   initHamperBuilder();
   initFaqAccordion();
   initQrisModal();
+  initReceiptCheckout();
 }
 
 // ==========================================================================
@@ -903,5 +904,125 @@ function initQrisModal() {
   backdrop.addEventListener("click", closeQris);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !modal.hidden) closeQris();
+  });
+}
+
+// ==========================================================================
+// Checkout + Receipt Order + Fonnte Auto WhatsApp
+// ==========================================================================
+function initReceiptCheckout() {
+  const submitBtn = document.getElementById("submitOrderBtn");
+  const modal = document.getElementById("receiptModal");
+  const backdrop = document.getElementById("receiptModalBackdrop");
+  const closeBtn = document.getElementById("closeReceiptBtn");
+  const invoiceLabel = document.getElementById("receiptInvoiceLabel");
+  const waBadge = document.getElementById("receiptWaBadge");
+  const detailsBox = document.getElementById("receiptDetailsBox");
+  const confirmWaLink = document.getElementById("receiptConfirmWaLink");
+
+  if (!submitBtn || !modal || !backdrop) return;
+
+  function openReceipt() {
+    modal.hidden = false;
+    backdrop.hidden = false;
+  }
+
+  function closeReceipt() {
+    modal.hidden = true;
+    backdrop.hidden = true;
+  }
+
+  closeBtn?.addEventListener("click", closeReceipt);
+  backdrop.addEventListener("click", closeReceipt);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeReceipt();
+  });
+
+  submitBtn.addEventListener("click", async () => {
+    if (cart.length === 0) {
+      showToast("Pilih minimal 1 produk dulu ya");
+      return;
+    }
+
+    const phoneInput = document.getElementById("customerPhone");
+    const rawPhone = (phoneInput?.value || "").trim();
+    const digits = rawPhone.replace(/\D/g, "");
+    if (digits.length < 10) {
+      showToast("Masukkan nomor WhatsApp yang valid ya Kak (misal: 081234567890)");
+      phoneInput?.focus();
+      return;
+    }
+
+    const customerName = document.getElementById("customerName")?.value.trim() || "Pelanggan Nabje Kukis";
+    const customerDelivery = document.getElementById("customerDelivery")?.value || "Kurir Instan (GoSend/GrabExpress)";
+    const customerNote = document.getElementById("customerNote")?.value.trim() || "";
+
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Memproses Pesanan & Mengirim WA...";
+
+    try {
+      const res = await fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName,
+          customerPhone: rawPhone,
+          customerDelivery,
+          customerNote,
+          items: cart
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        showToast(data.error || "Gagal memproses pesanan. Coba lagi ya Kak.");
+        return;
+      }
+
+      if (invoiceLabel) invoiceLabel.textContent = `No. Invoice: ${data.invoiceId}`;
+      if (waBadge) {
+        waBadge.textContent = data.waNotice || "Receipt order berhasil dibuat.";
+        waBadge.classList.toggle("warn", !data.waBuyerSent);
+      }
+
+      if (detailsBox) {
+        const itemsHtml = (data.items || [])
+          .map(
+            (i) =>
+              `<div class="receipt-row"><span>${i.qty}&times; ${i.name} (${i.variant})</span><strong>${formatRupiah(
+                i.price * i.qty
+              )}</strong></div>`
+          )
+          .join("");
+        detailsBox.innerHTML = `
+          <div><strong>Pemesan:</strong> ${data.customerName} (${data.customerPhone})</div>
+          <div><strong>Pengiriman:</strong> ${data.customerDelivery}</div>
+          ${data.customerNote ? `<div><strong>Catatan:</strong> ${data.customerNote}</div>` : ""}
+          <hr style="border:none;border-top:1px solid var(--border-color);margin:8px 0;" />
+          ${itemsHtml}
+          <div class="receipt-row receipt-total-row">
+            <strong>Total Estimasi</strong>
+            <strong>${formatRupiah(data.totalPrice)}</strong>
+          </div>
+        `;
+      }
+
+      if (confirmWaLink) {
+        const waMsg = `Halo Nabje Kukis, saya konfirmasi pembayaran QRIS untuk Invoice *${data.invoiceId}* atas nama *${data.customerName}* total *${formatRupiah(data.totalPrice)}*.`;
+        confirmWaLink.href = `https://wa.me/6287787590666?text=${encodeURIComponent(waMsg)}`;
+      }
+
+      cart = [];
+      saveCart();
+      updateCartUI();
+      closeCart();
+      openReceipt();
+    } catch {
+      showToast("Koneksi terganggu. Silakan coba lagi atau klik Chat Manual ke WhatsApp.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
   });
 }
