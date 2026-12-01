@@ -151,9 +151,36 @@ export async function onRequestPost(context) {
       sendFonnteMessage(fonnteToken, ADMIN_WA, adminMessage)
     ]);
 
+    let dbSaved = false;
+    if (context.env?.DB) {
+      try {
+        await context.env.DB.prepare(
+          `INSERT INTO orders (invoice_id, customer_name, customer_phone, customer_delivery, customer_note, items_json, total_price, status, wa_buyer_sent, created_at)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)`
+        )
+          .bind(
+            invoiceId,
+            customerName,
+            customerPhone,
+            customerDelivery,
+            customerNote,
+            JSON.stringify(items),
+            totalPrice,
+            "Menunggu Pembayaran",
+            buyerRes.sent ? 1 : 0,
+            new Date().toISOString()
+          )
+          .run();
+        dbSaved = true;
+      } catch {
+        dbSaved = false;
+      }
+    }
+
     return jsonResponse(
       {
         success: true,
+        dbSaved,
         invoiceId,
         customerName,
         customerPhone,

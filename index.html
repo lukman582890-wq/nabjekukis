@@ -64,6 +64,7 @@
         <a href="#hampers-lebaran" class="nav-item">Paket Hampers</a>
         <a href="#tradisional" class="nav-item">Jajanan Tradisional</a>
         <a href="#about-story" class="nav-item">Tentang Kami</a>
+        <button type="button" class="nav-item nav-btn-link" data-open-track="true">Cek Pesanan</button>
       </nav>
 
       <div class="header-right">
@@ -387,6 +388,7 @@
         <div class="footer-btn-group">
           <a href="https://wa.me/6287787590666" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm footer-wa-btn">Hubungi Kami Sekarang</a>
           <button type="button" class="btn btn-outline btn-sm footer-qris-btn" data-open-qris="true">Lihat QRIS Pembayaran</button>
+          <button type="button" class="btn btn-outline btn-sm footer-qris-btn" data-open-track="true">Cek Status Pesanan</button>
         </div>
       </div>
     </div>
@@ -502,6 +504,27 @@
           <a href="assets/qris-nabje.jpg" download="QRIS-Nabje-Kukis.jpg" class="btn btn-primary btn-sm">Download QRIS</a>
           <a href="https://wa.me/6287787590666" target="_blank" rel="noopener" id="receiptConfirmWaLink" class="btn btn-whatsapp btn-sm">Kirim Bukti ke WA Admin</a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="qris-modal-backdrop" id="trackModalBackdrop" hidden></div>
+  <div class="qris-modal receipt-modal" id="trackOrderModal" role="dialog" aria-modal="true" aria-labelledby="trackModalTitle" hidden>
+    <div class="qris-modal-header">
+      <div>
+        <h3 id="trackModalTitle">Cek Status Pesanan</h3>
+        <p class="qris-modal-sub">Masukkan No. Invoice (NK-...) atau Nomor WhatsApp Anda</p>
+      </div>
+      <button type="button" class="qris-close-btn" id="closeTrackBtn" aria-label="Tutup Cek Pesanan">&times;</button>
+    </div>
+    <div class="qris-modal-body receipt-body">
+      <form id="trackOrderForm" class="track-order-form">
+        <input type="text" id="trackQueryInput" class="track-input" placeholder="Contoh: NK-20261202-1234 atau 081234567890" required />
+        <button type="submit" class="btn btn-primary btn-sm" id="trackSubmitBtn">Cari</button>
+      </form>
+      <div id="trackResultsBox" class="track-results-box">
+        <p class="builder-empty-hint">Masukkan No. Invoice atau Nomor WhatsApp yang digunakan saat checkout untuk melihat status pesanan Anda.</p>
       </div>
     </div>
   </div>

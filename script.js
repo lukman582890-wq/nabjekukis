@@ -600,6 +600,7 @@ function setupEvents() {
   initFaqAccordion();
   initQrisModal();
   initReceiptCheckout();
+  initTrackOrderModal();
 }
 
 // ==========================================================================
@@ -1023,6 +1024,105 @@ function initReceiptCheckout() {
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
+    }
+  });
+}
+
+// ==========================================================================
+// Track Order Modal (Cloudflare D1)
+// ==========================================================================
+function initTrackOrderModal() {
+  const modal = document.getElementById("trackOrderModal");
+  const backdrop = document.getElementById("trackModalBackdrop");
+  const closeBtn = document.getElementById("closeTrackBtn");
+  const form = document.getElementById("trackOrderForm");
+  const input = document.getElementById("trackQueryInput");
+  const submitBtn = document.getElementById("trackSubmitBtn");
+  const resultsBox = document.getElementById("trackResultsBox");
+
+  if (!modal || !backdrop || !form || !input || !resultsBox) return;
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function openTrack() {
+    modal.hidden = false;
+    backdrop.hidden = false;
+    setTimeout(() => input.focus(), 60);
+  }
+
+  function closeTrack() {
+    modal.hidden = true;
+    backdrop.hidden = true;
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-track]")) {
+      openTrack();
+    }
+  });
+
+  closeBtn?.addEventListener("click", closeTrack);
+  backdrop.addEventListener("click", closeTrack);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeTrack();
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "...";
+    resultsBox.innerHTML = '<p class="builder-empty-hint">Mencari data pesanan...</p>';
+
+    try {
+      const res = await fetch(`/api/track?q=${encodeURIComponent(q)}`);
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.success) {
+        resultsBox.innerHTML = `<p class="builder-empty-hint">${escapeHtml(data.error || "Pesanan tidak ditemukan.")}</p>`;
+        return;
+      }
+
+      if (!data.orders || data.orders.length === 0) {
+        resultsBox.innerHTML =
+          '<p class="builder-empty-hint">Pesanan belum ditemukan. Pastikan No. Invoice atau Nomor WhatsApp sesuai ya Kak.</p>';
+        return;
+      }
+
+      resultsBox.innerHTML = data.orders
+        .map((o) => {
+          const isDone = /lunas|dikirim|selesai|diproses/i.test(o.status);
+          const itemsStr = (o.items || [])
+            .map((i) => `${i.qty}x ${escapeHtml(i.name)}`)
+            .join(", ");
+          const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString("id-ID") : "-";
+          return `
+            <div class="track-order-card">
+              <div class="track-order-top">
+                <strong>${escapeHtml(o.invoiceId)}</strong>
+                <span class="track-status-pill ${isDone ? "done" : ""}">${escapeHtml(o.status)}</span>
+              </div>
+              <div><strong>Pemesan:</strong> ${escapeHtml(o.customerName)}</div>
+              <div><strong>Pesanan:</strong> ${itemsStr}</div>
+              <div><strong>Total:</strong> ${formatRupiah(o.totalPrice)} &bull; ${escapeHtml(o.customerDelivery)}</div>
+              <div style="font-size:0.74rem;color:var(--text-muted);margin-top:4px;">Dibuat: ${escapeHtml(dateStr)}</div>
+            </div>
+          `;
+        })
+        .join("");
+    } catch {
+      resultsBox.innerHTML = '<p class="builder-empty-hint">Gagal menghubungi server. Coba lagi sebentar ya Kak.</p>';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Cari";
     }
   });
 }
