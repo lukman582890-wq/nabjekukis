@@ -632,12 +632,33 @@ function initAiCsWidget() {
     setPanelOpen(false);
   });
 
+  function formatBotHtml(rawText) {
+    const escaped = rawText
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+    return escaped
+      .replace(
+        /https:\/\/wa\.me\/6287787590666/g,
+        '<a href="https://wa.me/6287787590666" target="_blank" rel="noopener" class="ai-cs-link">WhatsApp Admin</a>'
+      )
+      .replace(
+        /0877[- ]?8759[- ]?0666/g,
+        '<a href="https://wa.me/6287787590666" target="_blank" rel="noopener" class="ai-cs-link">0877-8759-0666</a>'
+      );
+  }
+
   function appendMessage(role, text) {
     const wrapper = document.createElement("div");
     wrapper.className = `ai-cs-msg ${role === "user" ? "ai-cs-msg-user" : "ai-cs-msg-bot"}`;
     const bubble = document.createElement("div");
     bubble.className = "ai-cs-bubble";
-    bubble.textContent = text;
+    if (role === "assistant") {
+      bubble.innerHTML = formatBotHtml(text);
+    } else {
+      bubble.textContent = text;
+    }
     wrapper.appendChild(bubble);
     messagesEl.appendChild(wrapper);
     messagesEl.scrollTop = messagesEl.scrollHeight;
