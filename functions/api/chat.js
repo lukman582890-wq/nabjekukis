@@ -97,15 +97,41 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: "Pesan tidak valid." }, 400);
     }
 
-    const aiResponse = await context.env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
-      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...sanitizedHistory],
-      max_tokens: 400,
-      temperature: 0.45
-    });
+    const modelsToTry = [
+      "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "@cf/meta/llama-4-scout-17b-16e-instruct"
+    ];
 
-    const replyText =
-      (aiResponse && typeof aiResponse.response === "string" && aiResponse.response.trim()) ||
-      "Maaf Kak, saya belum bisa memproses pertanyaan tersebut. Silakan chat admin WhatsApp kami di 0877-8759-0666 ya!";
+    let replyText = "";
+    let lastError = null;
+
+    for (const model of modelsToTry) {
+      try {
+        const aiResponse = await context.env.AI.run(model, {
+          messages: [{ role: "system", content: SYSTEM_PROMPT }, ...sanitizedHistory],
+          max_tokens: 400,
+          temperature: 0.45
+        });
+
+        const extracted =
+          (aiResponse && typeof aiResponse.response === "string" && aiResponse.response.trim()) ||
+          (aiResponse?.choices?.[0]?.message?.content &&
+            typeof aiResponse.choices[0].message.content === "string" &&
+            aiResponse.choices[0].message.content.trim()) ||
+          "";
+
+        if (extracted) {
+          replyText = extracted;
+          break;
+        }
+      } catch (modelErr) {
+        lastError = modelErr;
+      }
+    }
+
+    if (!replyText) {
+      throw lastError || new Error("Model AI tidak mengembalikan jawaban.");
+    }
 
     return jsonResponse({ reply: replyText }, 200);
   } catch (err) {
