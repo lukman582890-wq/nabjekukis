@@ -596,6 +596,8 @@ function setupEvents() {
   }
 
   initAiCsWidget();
+  initHamperBuilder();
+  initFaqAccordion();
 }
 
 // ==========================================================================
@@ -727,5 +729,145 @@ function initAiCsWidget() {
     if (!chip) return;
     const prompt = chip.getAttribute("data-ai-prompt");
     if (prompt) sendQuestion(prompt);
+  });
+}
+
+// ==========================================================================
+// Simulasi Rakit Paket Hampers Custom
+// ==========================================================================
+function initHamperBuilder() {
+  const boxOptionsEl = document.getElementById("builderBoxOptions");
+  const cookieListEl = document.getElementById("builderCookieList");
+  const selectedBoxLabel = document.getElementById("builderSelectedBoxName");
+  const summaryItemsEl = document.getElementById("builderSummaryItems");
+  const totalJarsEl = document.getElementById("builderTotalJars");
+  const totalPriceEl = document.getElementById("builderTotalPrice");
+  const orderWaBtn = document.getElementById("builderOrderWaBtn");
+
+  if (!boxOptionsEl || !cookieListEl || !summaryItemsEl) return;
+
+  let selectedBox = "Hampers Eid Emerald Floral";
+  const selectedQuantities = {};
+
+  function renderBuilderList() {
+    cookieListEl.innerHTML = COOKIE_PRODUCTS.map((p) => {
+      const qty = selectedQuantities[p.id] || 0;
+      return `
+        <div class="builder-cookie-item">
+          <div class="builder-cookie-info">
+            <span class="builder-cookie-name">${p.name}</span>
+            <span class="builder-cookie-price">${formatRupiah(p.price)}</span>
+          </div>
+          <div class="builder-qty-ctrl">
+            <button type="button" class="builder-qty-btn" data-builder-id="${p.id}" data-builder-delta="-1" aria-label="Kurangi ${p.name}">&minus;</button>
+            <span class="builder-qty-val">${qty}</span>
+            <button type="button" class="builder-qty-btn" data-builder-id="${p.id}" data-builder-delta="1" aria-label="Tambah ${p.name}">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderBuilderSummary() {
+    if (selectedBoxLabel) selectedBoxLabel.textContent = selectedBox;
+
+    let totalJars = 0;
+    let totalPrice = 0;
+    const rows = [];
+
+    COOKIE_PRODUCTS.forEach((p) => {
+      const qty = selectedQuantities[p.id] || 0;
+      if (qty > 0) {
+        totalJars += qty;
+        totalPrice += qty * p.price;
+        rows.push(`
+          <div class="builder-summary-row">
+            <span>${qty}&times; ${p.name}</span>
+            <strong>${formatRupiah(qty * p.price)}</strong>
+          </div>
+        `);
+      }
+    });
+
+    if (rows.length === 0) {
+      summaryItemsEl.innerHTML =
+        '<p class="builder-empty-hint">Belum ada kue dipilih. Klik tombol <strong>+</strong> di samping untuk memilih isi toples.</p>';
+    } else {
+      summaryItemsEl.innerHTML = rows.join("");
+    }
+
+    if (totalJarsEl) totalJarsEl.textContent = String(totalJars);
+    if (totalPriceEl) totalPriceEl.textContent = formatRupiah(totalPrice);
+  }
+
+  boxOptionsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-box-name]");
+    if (!btn) return;
+    boxOptionsEl.querySelectorAll(".builder-box-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedBox = btn.getAttribute("data-box-name") || "Hampers Eid Emerald Floral";
+    renderBuilderSummary();
+  });
+
+  cookieListEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-builder-id]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-builder-id");
+    const delta = parseInt(btn.getAttribute("data-builder-delta"), 10);
+    const current = selectedQuantities[id] || 0;
+    const next = Math.max(0, Math.min(12, current + delta));
+    selectedQuantities[id] = next;
+    renderBuilderList();
+    renderBuilderSummary();
+  });
+
+  orderWaBtn?.addEventListener("click", () => {
+    const chosen = COOKIE_PRODUCTS.filter((p) => (selectedQuantities[p.id] || 0) > 0);
+    if (chosen.length === 0) {
+      showToast("Pilih minimal 1 toples kue dulu ya untuk isi hampersnya");
+      return;
+    }
+
+    let totalJars = 0;
+    let totalPrice = 0;
+    const itemLines = chosen.map((p) => {
+      const qty = selectedQuantities[p.id];
+      totalJars += qty;
+      totalPrice += qty * p.price;
+      return `- ${qty}x ${p.name} (600ml) = ${formatRupiah(qty * p.price)}`;
+    });
+
+    const msg = [
+      "Halo *Nabje Kukis*, saya mau pesan *Custom Paket Hampers*:",
+      "",
+      `*Model Box:* ${selectedBox}`,
+      `*Isian Kue (${totalJars} toples 600ml):*`,
+      ...itemLines,
+      "",
+      `*Estimasi Harga Isi Kue:* ${formatRupiah(totalPrice)}`,
+      "(Mohon info biaya kemasan box hampers & jadwal pengirimannya ya Kak. Terima kasih!)"
+    ].join("\n");
+
+    window.open(`https://wa.me/6287787590666?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+
+  renderBuilderList();
+  renderBuilderSummary();
+}
+
+// ==========================================================================
+// FAQ Accordion
+// ==========================================================================
+function initFaqAccordion() {
+  const faqList = document.getElementById("faqList");
+  if (!faqList) return;
+
+  faqList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".faq-question");
+    if (!btn) return;
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    const answer = btn.nextElementSibling;
+    btn.setAttribute("aria-expanded", String(!expanded));
+    if (answer) answer.hidden = expanded;
   });
 }

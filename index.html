@@ -147,6 +147,55 @@
       </div>
 
       <div class="hampers-split-grid" id="hampersGrid"></div>
+
+      <!-- Simulasi Rakit Paket Hampers Sendiri -->
+      <div class="hamper-builder-box" id="hamperBuilder">
+        <div class="hamper-builder-header">
+          <span class="section-subheading">Custom Sesuai Selera</span>
+          <h3 class="hamper-builder-title">Simulasi Rakit Paket Hampers Sendiri</h3>
+          <p class="hamper-builder-sub">Pilih model box dan kombinasi kue toples 600ml favoritmu. Total harga kue terhitung otomatis dan siap dikirim ke WhatsApp admin.</p>
+        </div>
+
+        <div class="hamper-builder-grid">
+          <div class="builder-step">
+            <div class="builder-step-label">1. Pilih Model Box Hampers</div>
+            <div class="builder-box-options" id="builderBoxOptions">
+              <button type="button" class="builder-box-btn active" data-box-name="Hampers Eid Emerald Floral">
+                <strong>Eid Emerald Floral</strong>
+                <span>Hardbox Tenteng Eksklusif</span>
+              </button>
+              <button type="button" class="builder-box-btn" data-box-name="Hampers Eid Sage Bloom">
+                <strong>Eid Sage Bloom</strong>
+                <span>Box Jinjing Lily Lembut</span>
+              </button>
+            </div>
+
+            <div class="builder-step-label" style="margin-top: 20px;">2. Pilih Isian Kue Toples 600ml</div>
+            <div class="builder-cookie-list" id="builderCookieList"></div>
+          </div>
+
+          <div class="builder-summary-card">
+            <div class="builder-summary-head">Ringkasan Paket Hampers</div>
+            <div class="builder-summary-box-name">
+              <span>Model Box:</span>
+              <strong id="builderSelectedBoxName">Hampers Eid Emerald Floral</strong>
+            </div>
+            <div class="builder-summary-items" id="builderSummaryItems">
+              <p class="builder-empty-hint">Belum ada kue dipilih. Klik tombol <strong>+</strong> di samping untuk memilih isi toples.</p>
+            </div>
+            <div class="builder-summary-footer">
+              <div class="builder-total-row">
+                <span>Estimasi Harga Isi Kue (<span id="builderTotalJars">0</span> toples)</span>
+                <strong id="builderTotalPrice">Rp 0</strong>
+              </div>
+              <p class="builder-note">*Biaya kemasan box hampers &amp; kartu ucapan dikonfirmasi admin via WhatsApp.</p>
+              <button type="button" class="btn btn-whatsapp btn-block" id="builderOrderWaBtn">
+                Pesan Paket Hampers Ini via WA
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -184,6 +233,91 @@
             <div class="about-point">&#10022; Bahan Halal &amp; Tanpa Pengawet Buatan</div>
             <div class="about-point">&#10022; Selai Nanas Asli Masak Sendiri</div>
             <div class="about-point">&#10022; Fresh dari Oven</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7B. Customer Testimonials & FAQ Section -->
+  <section class="section-container bg-warm-tint" id="testimoni-faq">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subheading">Kata Pelanggan &amp; Info</span>
+        <h2 class="section-main-heading">Testimoni &amp; Pertanyaan Umum</h2>
+        <p class="section-intro">Kepuasan keluarga dan kerabat Anda adalah prioritas dapur kami.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-quote">&ldquo;Nastar klasiknya beneran lumer di mulut, selai nanasnya berasa banget buatan sendiri, nggak bikin serik. Toples tutup rose gold-nya juga kelihatan mewah buat suguhan tamu.&rdquo;</p>
+          <div class="testimonial-author">
+            <strong>Ibu Ratna &mdash; Jakarta Selatan</strong>
+            <span>Order Nastar Klasik &amp; Sagu Keju</span>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-quote">&ldquo;Pesan Hampers Eid Emerald Floral untuk dikirim ke kantor klien. Packing-nya rapi, pitanya cantik, dan Kastengel Cokelatnya jadi rebutan karena rasanya unik gurih-manis.&rdquo;</p>
+          <div class="testimonial-author">
+            <strong>Mbak Nadia &mdash; Tangerang</strong>
+            <span>Order Hampers Eid Emerald Floral</span>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-quote">&ldquo;Sagu Keju sama Putri Saljunya lembut banget, aman juga dikirim pakai ekspedisi karena tiap toples dibungkus bubble wrap tebal. Tahun depan pasti repeat order lagi.&rdquo;</p>
+          <div class="testimonial-author">
+            <strong>Mas Bagas &mdash; Bekasi</strong>
+            <span>Order Choco Almond &amp; Putri Salju</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="faq-wrapper">
+        <h3 class="faq-heading">Pertanyaan yang Sering Ditanyakan (FAQ)</h3>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Berapa lama daya tahan kue kering Nabje Kukis?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Karena dibuat dari bahan pilihan tanpa pengawet buatan, kue kering bertahan optimal <strong>3&ndash;4 minggu</strong> dalam kondisi toples tertutup rapat di suhu ruang yang sejuk dan kering (hindari sinar matahari langsung).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Apakah aman dikirim ke luar kota via ekspedisi?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Aman, Kak! Setiap toples 600ml disegel rapi, dilapisi <em>bubble wrap</em> tebal per toples, dan dimasukkan ke dalam kardus kokoh bertanda <em>fragile</em>. Untuk area Jabodetabek disarankan memilih Kurir Instan (GoSend/GrabExpress).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Bagaimana sistem Pre-Order (PO) dan pembayarannya?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Pemesanan dibuka setiap hari selama kuota masih tersedia agar kue selalu dikirim dalam kondisi <em>fresh from the oven</em>. Setelah kirim pesanan via Keranjang/WhatsApp, admin kami akan mengonfirmasi jadwal kirim dan total pembayaran.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Apakah isi Paket Hampers bisa pilih sendiri &amp; dapat kartu ucapan?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Bisa banget! Anda bebas memilih varian kue toples 600ml melalui fitur <strong>Simulasi Rakit Hampers</strong> di atas, dan sudah termasuk kartu ucapan Lebaran/acara yang bisa dituliskan nama pengirim &amp; penerima.</p>
+            </div>
           </div>
         </div>
       </div>
